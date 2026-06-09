@@ -21,8 +21,12 @@ function SearchForm({ onSearch, loading }) {
   const [kiFrom, setKiFrom] = useState('');
   const [kiTo, setKiTo] = useState('');
 
+  // El botón estará deshabilitado si está cargando O si todos los campos están vacíos
+  const isButtonDisabled = loading || (!name.trim() && !kiFrom && !kiTo);
+
   const handleSubmit = () => {
-    onSearch({ name, kiFrom, kiTo });
+    if (isButtonDisabled) return;
+    onSearch({ name: name.trim(), kiFrom, kiTo });
   };
 
   return (
@@ -54,7 +58,8 @@ function SearchForm({ onSearch, loading }) {
           onChange={(e) => setKiFrom(e.target.value)}
         >
           <option value="" disabled hidden>From</option>
-          {KI_OPTIONS.map((o) => (
+          <option value="0">0</option> {/* Opción para resetear a cero */}
+          {KI_OPTIONS.slice(1).map((o) => (
             <option key={o.value} value={o.value}>{o.label}</option>
           ))}
         </select>
@@ -72,11 +77,11 @@ function SearchForm({ onSearch, loading }) {
       </div>
 
       <button
-        className="w-full py-3 bg-green-800 hover:bg-green-600 text-green-400 font-black tracking-widest uppercase rounded-xl text-base disabled:opacity-50"
+        className="w-full py-3 bg-green-800 text-green-400 font-black tracking-widest uppercase rounded-xl text-base transition-all duration-150 ease-in-out cursor-pointer hover:bg-green-700 hover:scale-[0.99] hover:shadow-inner active:scale-[0.97] disabled:opacity-40 disabled:cursor-not-allowed disabled:transform-none"
         onClick={handleSubmit}
-        disabled={loading}
+        disabled={isButtonDisabled}
       >
-        Search
+        {loading ? 'Scanning...' : 'Search'}
       </button>
     </div>
   );
