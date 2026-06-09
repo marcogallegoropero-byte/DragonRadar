@@ -1,16 +1,23 @@
-# React + Vite
+# Dragon Radar UI - Scouter Terminal
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Technical frontend client designed to evaluate  power levels from the Dragon Ball ecosystem using clean data fetching and responsive interfaces.
 
-Currently, two official plugins are available:
+## Features
+- **Tailwind v4 Matrix Architecture**: Styled with customized form fields and custom selection drops
+- **Cosmic Ki Scale Parsing**: Custom regex-based mathematical algorithm capable of parsing complex string metrics (supporting Millions, Billions, Septillions, and Googolplex).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Technology Stack
+- **Framework**: React 18+ (Vite)
+- **Styling**: Tailwind CSS v4
+- **HTTP Client**: Axios
+- **Icons**: Lucide React
+- **Notifications**: React Hot Toast
 
-## React Compiler
+## Deployment & Setup
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+To replicate the project environment locally, run the following commands in your terminal shell:
 
-## Expanding the ESLint configuration
+```bash
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+npm install
+npm run dev

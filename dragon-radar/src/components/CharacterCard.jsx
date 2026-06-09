@@ -17,8 +17,24 @@ function CharacterCard({ character }) {
       </div>
 
       {expanded && (
-        <div className="bg-green-800 p-4">
-          <p className="text-green-200 text-sm">{character.description}</p>
+        <div className="bg-green-800">
+          <div className="w-full flex items-center justify-center p-4" 
+               style={{ background: 'radial-gradient(circle, #14532d 0%, #052e16 60%, #000 100%)',
+                        minHeight: '280px',
+                      }}
+          >
+            <img
+                src={character.image}
+                alt={character.name}
+                className="max-h-64 w-auto object-contain"
+                onError={(e) => { e.target.src = 'https://placehold.co/300x200?text=No+image'; }}
+             />
+          </div>
+          <div className="flex justify-between px-4 py-2 bg-black/20 text-green-400 font-bold text-sm">
+            <span>{character.name}</span>
+            <span>{character.ki}</span>
+          </div>
+          <p className="px-4 py-3 text-green-200 text-sm leading-relaxed">{character.description}</p>
         </div>
       )}
     </div>
